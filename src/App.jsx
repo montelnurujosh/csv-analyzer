@@ -223,6 +223,12 @@ export default function SmartCSVAnalyzer() {
     const file = e.target.files[0];
     if (!file) return;
 
+    // Check if the file is a CSV
+    if (!file.name.toLowerCase().endsWith('.csv')) {
+      alert('Please upload a CSV file only.');
+      return;
+    }
+
     setLoading(true);
     setAnswer(null);
 
